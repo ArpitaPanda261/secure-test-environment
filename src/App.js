@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 
 const ATTEMPT_ID = "ATTEMPT_001";
@@ -11,8 +11,6 @@ function App() {
   const [timeLeft, setTimeLeft] = useState(600);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [focusLost, setFocusLost] = useState(false);
-
-  const hasInitialized = useRef(false);
 
   // ---------------- Logger ----------------
   const logEvent = (type, metadata = {}) => {
@@ -84,6 +82,7 @@ function App() {
   };
 
   // ---------------- Tab / Focus Monitoring ----------------
+
   useEffect(() => {
     if (!testStarted || isSubmitted) return;
 
@@ -113,6 +112,8 @@ function App() {
       window.removeEventListener("blur", handleBlur);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testStarted, focusLost, isSubmitted]);
 
   // ---------------- Fullscreen Exit ----------------
@@ -128,6 +129,8 @@ function App() {
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     return () =>
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testStarted, isSubmitted]);
 
   // ---------------- Timer ----------------
@@ -147,6 +150,8 @@ function App() {
     }, 1000);
 
     return () => clearInterval(timer);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testStarted, isSubmitted]);
 
   // ---------------- Batch Logs ----------------
